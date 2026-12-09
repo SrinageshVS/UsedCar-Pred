@@ -45,6 +45,7 @@ Linear Regression & Ridge Regression ($\alpha = 10.0$): Achieved consistent gene
 
 1. Age-Driven Depreciation Curve
 Vehicle age is a primary driver of resale value. Median prices drop sharply during the first 1 to 7 years (from ~$41,000 at 1 year old to ~$20,000 at 7 years old) before flattening around $5,000-$7,500 after year 13.  
+<img width="779" height="400" alt="MedianCarPriceWithCarAge" src="https://github.com/user-attachments/assets/6f447a3f-7b67-40b8-960a-c4ee5e5c3138" />
 
 			Median Used Car Price by Vehicle Age 
 Figure 2: Median resale price by vehicle age demonstrates steep early depreciation followed by a flatter value floor after year 12.
@@ -52,6 +53,7 @@ Figure 2: Median resale price by vehicle age demonstrates steep early depreciati
 2. Body Type Value Hierarchy
 Consumer willingness to pay varies dramatically by vehicle utility. Pickup trucks and trucks lead all categories with median prices approaching $27,000â€“$29,000, more than double the median price of sedans (~$12,000) and mini-vans (~$7,500).
 
+<img width="995" height="478" alt="CarPriceByVehicleBody" src="https://github.com/user-attachments/assets/9de728b5-b3df-486f-aa68-9ec6360dab82" />
 
 			Used Car Price by Vehicle Body Type 
 Figure 3: Box plot distribution of cleaned resale prices by body type (ordered by median price), highlighting strong valuation premiums for pickups, trucks, and coupes.
@@ -61,7 +63,9 @@ Inspecting the largest standardized and one-hot coefficients highlights both bro
 Strong Positive Drivers: Exotic/luxury brands (`ferrari`, `tesla`, `porsche`), high-displacement engines (`12 cylinders`, `10 cylinders`), high-retention icons (`corvette`, `wrangler` / `wrangler unlimited`), and `diesel` fuel (`+0.58` log-price lift).
 Strong Negative Drivers: Non-clean titles (`parts only`), `salvage` condition, discontinued/low-retention brands (`morgan`, `mercury`), and economy compact models (`focus`, `impala`), alongside continuous penalties for higher `car_age` (`-0.35` per SD) and `odometer` (`-0.33` per SD).
 
-	Top 15 Most Influential Features on Log Price 
+	Top 15 Most Influential Features on Log Price
+<img width="1073" height="562" alt="Top15Features" src="https://github.com/user-attachments/assets/2bf8c020-7ae9-4e88-9c57-b4e3a6aee8d2" />
+
 Figure 4: Top 15 individual encoded features ranked by magnitude of regression coefficient on `log(price)`.
 
 
