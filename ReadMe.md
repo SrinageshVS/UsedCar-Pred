@@ -5,13 +5,13 @@ A used car dealership leadership and inventory acquisition team wants to underst
 
 Core Business & Data Objective
 Business Objective: Identify which vehicle characteristics command price premiums or incur steep depreciation so the dealership can optimize auction bidding, reconditioning spends, and lot pricing.
-Objective: Frame vehicle valuation as a supervised regression and feature-attribution problem� predicting log-transformed resale price while evaluating out-of-sample generalization via MSE, RMSE, MAE, and $R^2$.
+Objective: Frame vehicle valuation as a supervised regression and feature-attribution problemâ predicting log-transformed resale price while evaluating out-of-sample generalization via MSE, RMSE, MAE, and $R^2$.
 
 
 
 2. Initial Hypotheses
 Prior to exploratory data analysis and modeling, we established four core hypotheses regarding consumer valuation in the used car market:
-a. Non-Linear Depreciation & Mileage Cliffs: Vehicle age and odometer reading will explain the majority of price variance, with steep depreciation in the first 1–5 years and noticeable price drops around major psychological mileage milestones (50K and 100K miles).
+a. Non-Linear Depreciation & Mileage Cliffs: Vehicle age and odometer reading will explain the majority of price variance, with steep depreciation in the first 1â€“5 years and noticeable price drops around major psychological mileage milestones (50K and 100K miles).
 b. Utility & Drivetrain Premiums: Pickup trucks, SUVs, and 4WD/AWD vehicles will command substantial price premiums over commuter sedans and mini-vans of comparable age.
 c.Powertrain & Engine Differentiation: Diesel powertrains and higher-cylinder engines (V6/V8+) will retain significantly higher resale value due to heavy-duty utility demand.
 d. Title & Condition Penalties: Salvage, rebuilt, or parts-only titles and poor mechanical condition will incur severe price discounts regardless of low mileage.
@@ -28,6 +28,7 @@ Feature Engineering: Created `car_age` (`max_year - year`) and `miles_per_year` 
 Cardinality & Target Transformation: Consolidated `model` into the top 50 high-volume models (`model_clean`, grouping long-tail entries into `'other'`) and transformed target `price` via `np.log1p(price)` to stabilize variance across economy and luxury segments.
 Leak-Free Preprocessing Pipeline: Built a `ColumnTransformer` fitted strictly on training data, imputing numeric medians + `StandardScaler`, and imputing categorical modes + `OneHotEncoder` (yielding 209 encoded features).
 
+<img width="1214" height="390" alt="PriceAndOdometerDist" src="https://github.com/user-attachments/assets/cac32d55-c009-43c4-a7f6-bf327a1159bf" />
 
 			Cleaned Price and Odometer Distributions   
 
@@ -49,7 +50,7 @@ Vehicle age is a primary driver of resale value. Median prices drop sharply duri
 Figure 2: Median resale price by vehicle age demonstrates steep early depreciation followed by a flatter value floor after year 12.
 
 2. Body Type Value Hierarchy
-Consumer willingness to pay varies dramatically by vehicle utility. Pickup trucks and trucks lead all categories with median prices approaching $27,000–$29,000, more than double the median price of sedans (~$12,000) and mini-vans (~$7,500).
+Consumer willingness to pay varies dramatically by vehicle utility. Pickup trucks and trucks lead all categories with median prices approaching $27,000â€“$29,000, more than double the median price of sedans (~$12,000) and mini-vans (~$7,500).
 
 
 			Used Car Price by Vehicle Body Type 
